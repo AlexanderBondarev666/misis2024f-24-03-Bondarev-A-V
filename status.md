@@ -1,4 +1,4 @@
-STAMP: 20241118-233647
+STAMP: 20241119-224929
 ERROR: file codeforces.id is absent
 ERROR: file CMakeLists.txt is absent
 ERROR: file codeforces.id is absent
@@ -10,6 +10,9 @@ ERROR: file prj.lab/complex/complex.cpp is absent
 ERROR: file prj.lab/rational/CMakeLists.txt is absent
 ERROR: file prj.lab/rational/rational.hpp is absent
 ERROR: file prj.lab/rational/rational.cpp is absent
+ERROR: file prj.lab/arrayd/CMakeLists.txt is absent
+ERROR: file prj.lab/arrayd/arrayd.hpp is absent
+ERROR: file prj.lab/arrayd/arrayd.cpp is absent
 ERROR: file prj.test/CMakeLists.txt is absent
 ERROR: file prj.test/arrayd_doctest.cpp is absent
 ERROR: file prj.test/complex_doctest.cpp is absent
