@@ -1,4 +1,4 @@
-STAMP: 20241119-224929
+STAMP: 20241122-001342
 ERROR: file codeforces.id is absent
 ERROR: file CMakeLists.txt is absent
 ERROR: file codeforces.id is absent
@@ -24,5 +24,6 @@ ERROR: invalid file name 4a
 ERROR: invalid file name 617a
 ERROR: invalid file name 978a
 ERROR: invalid file name 978b
+ERROR: lab arrayd - test build failed
 ERROR: lab complex - test build failed
 ERROR: lab rational - test build failed
