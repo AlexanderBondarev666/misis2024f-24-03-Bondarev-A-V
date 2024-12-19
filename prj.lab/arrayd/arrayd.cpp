@@ -1,35 +1,36 @@
 #include "arrayd.hpp"
 #include <stdexcept>
-#include <algorithm>  // Для std::copy
+#include <algorithm>  
+
 
 ArrayD::ArrayD(std::ptrdiff_t size) : size_(size), capacity_(size) {
   if (size <= 0) {
     throw std::invalid_argument("Size must be greater than 0");
   }
-  data_ = new double[size_]; 
+  data_ = new double[size_];  
 }
 
 
 ArrayD::ArrayD(const ArrayD& other) : size_(other.size_), capacity_(other.capacity_) {
-  data_ = new double[capacity_];  // Выделяем память под копию
+  data_ = new double[capacity_]; 
   std::copy(other.data_, other.data_ + size_, data_);  
 }
 
 
 ArrayD::~ArrayD() {
-  delete[] data_; 
+  delete[] data_;  
 }
 
 
 ArrayD& ArrayD::operator=(const ArrayD& other) {
   if (this != &other) {
-    delete[] data_; 
-    
+    delete[] data_;  
+
     size_ = other.size_;
     capacity_ = other.capacity_;
-    data_ = new double[capacity_]; 
+    data_ = new double[capacity_];  
 
-    std::copy(other.data_, other.data_ + size_, data_);
+    std::copy(other.data_, other.data_ + size_, data_);  
   }
   return *this;
 }
@@ -42,6 +43,7 @@ void ArrayD::Resize(std::ptrdiff_t size) {
 
   if (size > capacity_) {
     Allocate(size);  
+  }
 
   size_ = size;
 }
@@ -97,7 +99,7 @@ void ArrayD::Remove(std::ptrdiff_t idx) {
 
 void ArrayD::Allocate(std::ptrdiff_t new_capacity) {
   double* new_data = new double[new_capacity];
-  std::copy(data_, data_ + size_, new_data); 
+  std::copy(data_, data_ + size_, new_data);  
   delete[] data_;  
   data_ = new_data;
   capacity_ = new_capacity;
@@ -109,3 +111,4 @@ void ArrayD::Free() {
   data_ = nullptr;
   size_ = capacity_ = 0;
 }
+
