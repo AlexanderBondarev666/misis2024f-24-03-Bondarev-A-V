@@ -66,6 +66,7 @@ StackL& StackL::operator=(StackL&& src) noexcept {
 
 bool StackL::IsEmpty() const noexcept {
   return head_ == nullptr;  
+}
 
 void StackL::Push(const T val) {
   Node* new_node = new Node{val, head_};  
