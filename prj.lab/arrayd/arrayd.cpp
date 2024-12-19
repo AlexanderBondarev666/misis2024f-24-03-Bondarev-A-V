@@ -2,53 +2,51 @@
 #include <stdexcept>
 #include <algorithm>  // Для std::copy
 
-// Конструктор с размером
 ArrayD::ArrayD(std::ptrdiff_t size) : size_(size), capacity_(size) {
   if (size <= 0) {
     throw std::invalid_argument("Size must be greater than 0");
   }
-  data_ = new double[size_];  // Выделение памяти
+  data_ = new double[size_]; 
 }
 
-// Конструктор копирования
+
 ArrayD::ArrayD(const ArrayD& other) : size_(other.size_), capacity_(other.capacity_) {
   data_ = new double[capacity_];  // Выделяем память под копию
-  std::copy(other.data_, other.data_ + size_, data_);  // Копируем данные
+  std::copy(other.data_, other.data_ + size_, data_);  
 }
 
-// Деструктор
+
 ArrayD::~ArrayD() {
-  delete[] data_;  // Освобождение памяти
+  delete[] data_; 
 }
 
-// Операция присваивания
+
 ArrayD& ArrayD::operator=(const ArrayD& other) {
   if (this != &other) {
-    delete[] data_;  // Удаляем старые данные
-
+    delete[] data_; 
+    
     size_ = other.size_;
     capacity_ = other.capacity_;
-    data_ = new double[capacity_];  // Выделяем новую память
+    data_ = new double[capacity_]; 
 
-    std::copy(other.data_, other.data_ + size_, data_);  // Копируем данные
+    std::copy(other.data_, other.data_ + size_, data_);
   }
   return *this;
 }
 
-// Изменение размера массива
+
 void ArrayD::Resize(std::ptrdiff_t size) {
   if (size <= 0) {
     throw std::invalid_argument("Size must be greater than 0");
   }
 
   if (size > capacity_) {
-    Allocate(size);  // Если новый размер больше вместимости, перераспределяем память
-  }
+    Allocate(size);  
 
   size_ = size;
 }
 
-// Операторы доступа к элементам
+
 double& ArrayD::operator[](std::ptrdiff_t idx) {
   if (idx < 0 || idx >= size_) {
     throw std::out_of_range("Index out of range");
@@ -63,17 +61,17 @@ double ArrayD::operator[](std::ptrdiff_t idx) const {
   return data_[idx];
 }
 
-// Вставка элемента
+
 void ArrayD::Insert(std::ptrdiff_t idx, double val) {
   if (idx < 0 || idx > size_) {
     throw std::out_of_range("Index out of range");
   }
 
   if (size_ == capacity_) {
-    Allocate(capacity_ == 0 ? 1 : capacity_ * 2);  // Удваиваем вместимость
+    Allocate(capacity_ == 0 ? 1 : capacity_ * 2);  
   }
 
-  // Сдвигаем элементы вправо
+  
   for (std::ptrdiff_t i = size_; i > idx; --i) {
     data_[i] = data_[i - 1];
   }
@@ -82,13 +80,13 @@ void ArrayD::Insert(std::ptrdiff_t idx, double val) {
   ++size_;
 }
 
-// Удаление элемента
+
 void ArrayD::Remove(std::ptrdiff_t idx) {
   if (idx < 0 || idx >= size_) {
     throw std::out_of_range("Index out of range");
   }
 
-  // Сдвигаем элементы влево
+ 
   for (std::ptrdiff_t i = idx; i < size_ - 1; ++i) {
     data_[i] = data_[i + 1];
   }
@@ -96,16 +94,16 @@ void ArrayD::Remove(std::ptrdiff_t idx) {
   --size_;
 }
 
-// Выделение памяти для нового размера
+
 void ArrayD::Allocate(std::ptrdiff_t new_capacity) {
   double* new_data = new double[new_capacity];
-  std::copy(data_, data_ + size_, new_data);  // Копируем старые данные в новый буфер
-  delete[] data_;  // Освобождаем старую память
+  std::copy(data_, data_ + size_, new_data); 
+  delete[] data_;  
   data_ = new_data;
   capacity_ = new_capacity;
 }
 
-// Освобождение памяти
+
 void ArrayD::Free() {
   delete[] data_;
   data_ = nullptr;
