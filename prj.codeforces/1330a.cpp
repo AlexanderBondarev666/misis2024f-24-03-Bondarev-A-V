@@ -21,7 +21,7 @@ int main() {
             occupied_places.insert(a[i]);
         }
 
-        int current_place = 1; // Начальное место
+        int current_place = 1; 
         while (true) {
             if (occupied_places.find(current_place) != occupied_places.end()) {
                 
